@@ -12,7 +12,7 @@ imagePullSecrets: []
 image:
   registry: registry.eodc.eu
   worker:
-    repository: eodc/mission/access/rolling-archive-worker
+    repository: eodc/service/rolling-archive/rolling-archive-worker
     tag: ""              # defaults to .Chart.AppVersion when empty
   pullPolicy: IfNotPresent
 
@@ -45,8 +45,7 @@ s3:
 # `vault:<mount>/data/<path>#<field>` placeholder values -- found in a
 # committed Secret this chart creates itself (templates/secrets-from-vault.yaml)
 # AND read by a pod carrying the vault.security.banzaicloud.io/* annotations
-# below -- into real values at pod admission time. `access` is the KV mount for
-# the `eodc/mission/access` GitLab subgroup Rolling Archive lives in.
+# below -- into real values at pod admission time. `access` is the Access Mission's KV mount.
 vault:
   # false by default (e.g. local-testing/kind, which has no real Vault/webhook
   # at all) -- set true for a real k8s-production/k8s-development deployment.

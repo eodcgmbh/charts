@@ -4,13 +4,13 @@ Mirrors Copernicus Data Space Ecosystem (CDSE) Sentinel products into CEPH S3 wi
 configurable, short retention window. CEPH S3 is the sole source of truth -- no
 metadata database; retention is enforced purely via S3 bucket lifecycle policies
 (applied separately by
-[rolling-archive-scope-manager](https://git.eodc.eu/eodc/mission/access/rolling-archive-scope-manager),
+[rolling-archive-scope-manager](https://git.eodc.eu/eodc/service/rolling-archive/rolling-archive-scope-manager),
 not by this chart).
 
 ## Architecture: this chart deploys only the poller
 
 The actual download/mirror/enrich pipeline runs as Airflow DAGs
-([rolling-archive-dags](https://git.eodc.eu/eodc/mission/access/rolling-archive-dags) --
+([rolling-archive-dags](https://git.eodc.eu/eodc/service/rolling-archive/rolling-archive-dags) --
 plain `dags/` subfolder, no Dockerfile/chart/ArgoCD Application of its own, deployed
 via a `dagBundleConfigList` entry on the real Airflow instance), not by this chart.
 This chart's **only workload is the pull poller** (`templates/poller-deployment.yaml`):
@@ -45,7 +45,7 @@ When `vault.enabled: true`, this chart's `templates/secrets-from-vault.yaml`
 creates all 7 Secrets below itself (deduplicated by `existingSecret` name) with
 these placeholder values, and `templates/poller-deployment.yaml` adds the
 required annotations to the poller pod template. `vault.mount: access` is the
-KV-v2 mount for the `eodc/mission/access` GitLab subgroup
+Access Mission's KV-v2 mount
 (`https://vault.assembly.eodc.eu/ui/vault/secrets/access/list`);
 `vault.basePath: rolling-archive` groups everything under
 `access/rolling-archive/*`. `vault.role` is `"development"` or `"production"`,
