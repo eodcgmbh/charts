@@ -1860,6 +1860,30 @@ entries:
   rolling-archive:
   - apiVersion: v2
     appVersion: 0.2.0
+    created: "2026-12-29T13:43:14.156116025Z"
+    description: Mirrors Copernicus Data Space Ecosystem (CDSE) Sentinel products
+      into CEPH S3 with a configurable, short retention window. CEPH S3 is the sole
+      source of truth -- no metadata database. Two-tier priority (Sentinel-1 GRD+AUX
+      near-real-time, everything else best-effort) routed via CDSE subscription, not
+      message content. This chart deploys only the pull poller -- the actual download/mirror/enrich
+      pipeline runs as Airflow DAGs (rolling-archive-dags), triggered by the poller
+      via the Airflow REST API, deployed separately via the target Airflow instance's
+      own Application.
+    digest: c36328091ab6a481471a49e169af78e72dfb713c03a751417a6c46d7fd789c80
+    home: https://git.eodc.eu/eodc/service/rolling-archive/rolling-archive-worker
+    name: rolling-archive
+    sources:
+    - https://git.eodc.eu/eodc/service/rolling-archive/cdse-client
+    - https://git.eodc.eu/eodc/service/rolling-archive/rolling-archive-worker
+    - https://git.eodc.eu/eodc/service/rolling-archive/rolling-archive-enricher
+    - https://git.eodc.eu/eodc/service/rolling-archive/rolling-archive-scope-manager
+    - https://git.eodc.eu/eodc/service/rolling-archive/rolling-archive-dags
+    type: application
+    urls:
+    - rolling-archive-0.2.3.tgz
+    version: 0.2.3
+  - apiVersion: v2
+    appVersion: 0.2.0
     created: "2026-09-17T16:15:51.389946035Z"
     description: Mirrors Copernicus Data Space Ecosystem (CDSE) Sentinel products
       into CEPH S3 with a configurable, short retention window. CEPH S3 is the sole
@@ -2058,4 +2082,4 @@ entries:
     urls:
     - zarr-browser-2026.5.1.tgz
     version: 2026.5.1
-generated: "2026-11-18T09:40:08.168072608Z"
+generated: "2026-12-29T13:43:14.156261667Z"
